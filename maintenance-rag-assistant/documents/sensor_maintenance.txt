@@ -1,0 +1,12 @@
+Sensor Maintenance Guide
+
+Industrial sensors may provide incorrect readings due to dust,
+damaged wiring, poor calibration, or environmental interference.
+
+Technicians should inspect sensor connections, clean sensor surfaces,
+and verify calibration regularly.
+
+If a sensor provides inconsistent readings, its wiring and power
+supply should be checked.
+
+Faulty sensors should be replaced after inspection.

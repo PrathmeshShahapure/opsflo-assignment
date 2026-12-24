@@ -1,0 +1,11 @@
+Mechanical Maintenance Guide
+
+Industrial motors can experience excessive vibration due to
+misalignment, worn bearings, loose mounting bolts, or imbalance.
+
+Unusual noise may indicate bearing damage or insufficient lubrication.
+
+Technicians should regularly inspect bearings, check shaft alignment,
+tighten mounting bolts, and ensure proper lubrication.
+
+Damaged mechanical components should be replaced when necessary.

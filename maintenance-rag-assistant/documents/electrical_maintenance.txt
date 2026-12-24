@@ -1,0 +1,12 @@
+Electrical Maintenance Guide
+
+Electrical motor overheating can occur due to excessive current,
+loose electrical connections, voltage imbalance, or poor ventilation.
+
+Maintenance technicians should inspect electrical connections,
+check the motor supply voltage, and measure current consumption.
+
+Damaged insulation and loose wiring should be repaired immediately.
+
+Electrical equipment should be disconnected from the power supply
+before performing maintenance work.
