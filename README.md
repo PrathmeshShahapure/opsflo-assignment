@@ -5,7 +5,7 @@ This repository contains my solutions to the OpsFlo AI Developer Technical Asses
 | Task | Status |
 |---|---|
 | Task 4 — Retrieval-Based AI Assistant | Completed |
-| Task 1 — Intelligent Maintenance Agent | Not completed |
+| Task 1 — Intelligent Maintenance Agent | Completed |
 
 ## Task 4: Maintenance RAG Assistant
 
@@ -179,3 +179,84 @@ A chunk is still returned for an unrelated question because the search always re
 - The retrieval distance is not an accuracy score or a probability.
 - The prompt reduces hallucinations but cannot guarantee they never happen.
 
+## Task 1: Intelligent Maintenance Agent
+
+An agent that takes a maintenance complaint in plain English, classifies it, assigns a priority, returns JSON and stores the result in SQLite.
+
+### Files
+
+```text
+intelligent-maintenance-agent/
+├── database.py   # Creates the table and saves results
+├── agent.py      # LLM classification and safety rule
+└── main.py       # Input loop and JSON output
+```
+
+### Run
+
+Complete setup steps 1–4 above, then from the repository root:
+
+```bash
+cd intelligent-maintenance-agent
+python main.py
+```
+
+Type `exit` to quit.
+
+### How it works
+
+1. The user enters a complaint.
+2. The Groq model (`qwen/qwen3.8-27b`) returns a category and priority, validated with Pydantic.
+3. A safety rule sets priority to High if the text contains `smoke`, `fire`, `spark`, `burning` or `electric shock`.
+4. The result is saved in the `complaints` table and printed as JSON.
+
+### Categories
+
+| Category | Covers | Example |
+|---|---|---|
+| Electrical | Wiring, power, voltage, current | "The circuit breaker keeps tripping" |
+| Mechanical | Bearings, vibration, noise, alignment, lubrication | "The pump bearing is making a grinding noise" |
+| Sensor | Wrong or unstable readings, calibration | "The temperature sensor shows random values" |
+| Unknown | Unclear or not a maintenance problem | "Hello, how are you?" |
+
+### Priority levels
+
+| Priority | Meaning |
+|---|---|
+| High | Safety hazard or equipment stopped |
+| Medium | Working poorly, needs attention soon |
+| Low | Minor issue, or not a maintenance problem |
+
+### Database
+
+Table `complaints`: `id`, `complaint`, `category`, `priority`, `created_at`. `CHECK` constraints allow only the listed categories and priorities.
+
+### Sample input and output
+
+```text
+Describe the problem: There is smoke coming from the control panel
+{
+  "id": 2,
+  "complaint": "There is smoke coming from the control panel",
+  "category": "Electrical",
+  "priority": "High"
+}
+```
+
+### Assumptions
+
+- Each complaint describes one main issue, in English.
+
+### Trade-offs
+
+- The LLM handles varied wording but can be wrong and needs internet.
+- The keyword rule also matches phrases such as "no smoke" or "firewall".
+- This is a fixed workflow with one LLM decision, not a multi-tool agent.
+- If the LLM call fails, an error is shown and the complaint is not saved.
+
+### Improvements for production
+
+- Measure accuracy on labelled complaints.
+- Save failed complaints for manual review.
+- Add retries, logging and automated tests.
+- Offer an API with authentication and use PostgreSQL.
