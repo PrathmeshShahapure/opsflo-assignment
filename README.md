@@ -47,7 +47,7 @@ Run steps 1–4 from the repository root.
 **1. Clone the repository**
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/PrathmeshShahapure/opsflo-assignment.git
 cd opsflo-assignment
 ```
 
